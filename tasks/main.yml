@@ -25,7 +25,7 @@
     remote_src: true
     mode: "0755"
   when:
-    - ansible_facts['pkg_mgr'] not in [ "apt", "yum", "dnf", "dnf5" ]
+    - ansible_facts['pkg_mgr'] not in [ "apt", "yum", "dnf", "dnf5", "zypper" ]
   notify:
     - Configure cntlm
     - Make cntlm
@@ -37,7 +37,7 @@
     name: cntlm
     state: present
   when:
-    - ansible_facts['pkg_mgr'] in [ "apt", "yum", "dnf", "dnf5" ]
+    - ansible_facts['pkg_mgr'] in [ "apt", "yum", "dnf", "dnf5", "zypper" ]
 
 - name: Create cntlm service
   ansible.builtin.import_role:
